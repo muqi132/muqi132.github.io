@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="428" viewBox="0 0 920 428" role="img" aria-labelledby="title desc">
+  <title id="title">Additivity in the second column</title>
+  <desc id="desc">The rectangle of width two and height three is the union of rectangles of heights one and two, with areas two and four.</desc>
+  <metadata>determinant-man-figures</metadata>
+  <defs>
+    <marker id="tip-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#6D8395" />
+    </marker>
+    <marker id="tip-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205D9E" />
+    </marker>
+    <marker id="tip-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#08746B" />
+    </marker>
+    <marker id="tip-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#A34529" />
+    </marker>
+    <marker id="tip-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#14293D" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="428" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+  <line x1="184" y1="340" x2="184" y2="82" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="356" y1="340" x2="356" y2="82" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="442" y1="340" x2="442" y2="82" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="528" y1="340" x2="528" y2="82" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="184" y1="254" x2="528" y2="254" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="184" y1="168" x2="528" y2="168" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="184" y1="82" x2="528" y2="82" stroke="#E4EDF3" stroke-width="1" stroke-linecap="round" />
+  <line x1="184" y1="340" x2="547.78" y2="340" stroke="#6D8395" stroke-width="1.5" stroke-linecap="round" marker-end="url(#tip-axis)" />
+  <line x1="270" y1="340" x2="270" y2="62.22" stroke="#6D8395" stroke-width="1.5" stroke-linecap="round" marker-end="url(#tip-axis)" />
+  <text x="552.36" y="332" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#435B72" text-anchor="middle">x</text>
+  <text x="258" y="66.22" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" fill="#435B72" text-anchor="middle">y</text>
+  <text x="257" y="358" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#435B72" text-anchor="middle">0</text>
+  <polygon points="270,340 442,340 442,254 270,254" fill="#E6F1FC" stroke="#205D9E" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="270,254 442,254 442,82 270,82" fill="#DDF4ED" stroke="#08746B" stroke-width="2" stroke-linejoin="round" />
+  <line x1="270" y1="254" x2="442" y2="254" stroke="#14293D" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4" />
+  <line x1="270" y1="340" x2="442" y2="340" stroke="#205D9E" stroke-width="3.1" stroke-linecap="round" marker-end="url(#tip-blue)" />
+  <line x1="270" y1="340" x2="270" y2="82" stroke="#08746B" stroke-width="3.3" stroke-linecap="round" marker-end="url(#tip-teal)" />
+  <circle cx="270" cy="340" r="3" fill="#14293D" />
+  <circle cx="270" cy="254" r="3" fill="#08746B" />
+  <text x="356" y="368" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#205D9E" text-anchor="middle">u = (2, 0)</text>
+  <text x="356" y="304" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#205D9E" text-anchor="middle">Area = 2</text>
+  <text x="356" y="175" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" fill="#08746B" text-anchor="middle">Area = 4</text>
+  <text x="245" y="50" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#08746B" text-anchor="middle">v + w = (0, 3)</text>
+  <line x1="186" y1="340" x2="186" y2="254" stroke="#205D9E" stroke-width="2" stroke-linecap="round" marker-end="url(#tip-blue)" />
+  <line x1="194" y1="340" x2="258" y2="340" stroke="#C9D8E3" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4" />
+  <line x1="194" y1="254" x2="258" y2="254" stroke="#C9D8E3" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4" />
+  <text x="170" y="303" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#205D9E" text-anchor="end">v = (0, 1)</text>
+  <line x1="186" y1="254" x2="186" y2="82" stroke="#08746B" stroke-width="2" stroke-linecap="round" marker-end="url(#tip-teal)" />
+  <line x1="194" y1="254" x2="258" y2="254" stroke="#C9D8E3" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4" />
+  <line x1="194" y1="82" x2="258" y2="82" stroke="#C9D8E3" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4" />
+  <text x="170" y="174" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#08746B" text-anchor="end">w = (0, 2)</text>
+  <text x="665" y="170" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="27" font-weight="600" fill="#14293D" text-anchor="middle">D(u, v + w)</text>
+  <text x="665" y="215" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="25" font-weight="400" fill="#14293D" text-anchor="middle">= D(u, v) + D(u, w)</text>
+  <text x="665" y="267" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="32" font-weight="600" fill="#08746B" text-anchor="middle">6 = 2 + 4</text>
+</svg>

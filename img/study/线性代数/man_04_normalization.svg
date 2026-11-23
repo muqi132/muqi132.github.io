@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="480" viewBox="0 0 970 480" role="img" aria-labelledby="title desc">
+  <title id="title">The standard unit cube</title>
+  <desc id="desc">A projected unit cube with the three coordinate unit vectors drawn as arrows based at the origin.</desc>
+  <metadata>determinant-man-figures</metadata>
+  <defs>
+    <marker id="tip-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#6D8395" />
+    </marker>
+    <marker id="tip-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205D9E" />
+    </marker>
+    <marker id="tip-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#08746B" />
+    </marker>
+    <marker id="tip-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#A34529" />
+    </marker>
+    <marker id="tip-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#14293D" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="970" height="480" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+  <polygon points="406,297 547,357 406,417 265,357" fill="#E6F1FC" stroke="#6D8395" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="406,297 265,357 265,183 406,123" fill="#DDF4ED" stroke="#6D8395" stroke-width="2" stroke-linejoin="round" />
+  <polygon points="406,297 547,357 547,183 406,123" fill="#D8E9F8" stroke="#6D8395" stroke-width="2" stroke-linejoin="round" />
+  <line x1="406" y1="297" x2="547" y2="357" stroke="#205D9E" stroke-width="3.2" stroke-linecap="round" marker-end="url(#tip-blue)" />
+  <line x1="556.87" y1="361.2" x2="582.25" y2="372" stroke="#6D8395" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 4" />
+  <line x1="406" y1="297" x2="265" y2="357" stroke="#08746B" stroke-width="3.2" stroke-linecap="round" marker-end="url(#tip-teal)" />
+  <line x1="255.13" y1="361.2" x2="229.75" y2="372" stroke="#6D8395" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 4" />
+  <line x1="406" y1="297" x2="406" y2="123" stroke="#A34529" stroke-width="3.2" stroke-linecap="round" marker-end="url(#tip-rust)" />
+  <line x1="406" y1="110.82" x2="406" y2="79.5" stroke="#6D8395" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 4" />
+  <circle cx="406" cy="297" r="4.1" fill="#14293D" />
+  <text x="410" y="327" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" fill="#435B72" text-anchor="middle">0</text>
+  <text x="580" y="365" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#205D9E" text-anchor="start">e₁ = (1, 0, 0)ᵀ</text>
+  <text x="230" y="365" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#08746B" text-anchor="end">e₂ = (0, 1, 0)ᵀ</text>
+  <text x="428" y="114" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#A34529" text-anchor="start">e₃ = (0, 0, 1)ᵀ</text>
+  <text x="736" y="193" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#14293D" text-anchor="middle">Unit cube</text>
+  <text x="736" y="235" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="27" font-weight="600" fill="#205D9E" text-anchor="middle">D(e₁, e₂, e₃) = 1</text>
+  <text x="736" y="270" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="23" font-weight="400" fill="#435B72" text-anchor="middle">Volume = 1</text>
+</svg>

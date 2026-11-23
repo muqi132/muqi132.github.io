@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="534" viewBox="0 0 990 534" role="img" aria-labelledby="title desc">
+  <title id="title">The six permutations of three columns</title>
+  <desc id="desc">Six permutation matrices, arranged in two rows by inversion parity. Each column selects one row, and every row is used once.</desc>
+  <metadata>determinant-man-figures</metadata>
+  <defs>
+    <marker id="tip-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#6D8395" />
+    </marker>
+    <marker id="tip-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#205D9E" />
+    </marker>
+    <marker id="tip-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#08746B" />
+    </marker>
+    <marker id="tip-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#A34529" />
+    </marker>
+    <marker id="tip-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#14293D" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="990" height="534" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1" />
+  <text x="495" y="47" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" fill="#14293D" text-anchor="middle">|S₃| = 3! = 6</text>
+  <text x="495" y="80" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435B72" text-anchor="middle">Column j selects row σ(j)</text>
+  <text x="128" y="159" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#08746B" text-anchor="middle">Even</text>
+  <text x="128" y="191" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#08746B" text-anchor="middle">sign +1</text>
+  <rect x="288" y="111" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="305" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="288" y="145" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="305" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="288" y="179" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="305" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="322" y="111" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="339" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="322" y="145" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="339" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="322" y="179" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="339" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="356" y="111" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="373" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="356" y="145" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="373" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="356" y="179" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="373" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <text x="339" y="249" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#08746B" text-anchor="middle">(1, 2, 3)   +1</text>
+  <rect x="504" y="111" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="521" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="504" y="145" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="521" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="504" y="179" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="521" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="538" y="111" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="555" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="538" y="145" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="555" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="538" y="179" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="555" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="572" y="111" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="589" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="572" y="145" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="589" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="572" y="179" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="589" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <text x="555" y="249" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#08746B" text-anchor="middle">(2, 3, 1)   +1</text>
+  <rect x="720" y="111" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="737" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="720" y="145" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="737" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="720" y="179" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="737" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="754" y="111" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="771" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="754" y="145" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="771" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="754" y="179" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="771" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="788" y="111" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="805" y="134" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="788" y="145" width="34" height="34" rx="0" fill="#DDF4ED" stroke="#C9D8E3" stroke-width="1" />
+  <text x="805" y="168" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#08746B" text-anchor="middle">1</text>
+  <rect x="788" y="179" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="805" y="202" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <text x="771" y="249" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#08746B" text-anchor="middle">(3, 1, 2)   +1</text>
+  <text x="128" y="351" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#A34529" text-anchor="middle">Odd</text>
+  <text x="128" y="383" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#A34529" text-anchor="middle">sign −1</text>
+  <rect x="288" y="303" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="305" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="288" y="337" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="305" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="288" y="371" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="305" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="322" y="303" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="339" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="322" y="337" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="339" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="322" y="371" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="339" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="356" y="303" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="373" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="356" y="337" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="373" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="356" y="371" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="373" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <text x="339" y="441" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#A34529" text-anchor="middle">(1, 3, 2)   −1</text>
+  <rect x="504" y="303" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="521" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="504" y="337" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="521" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="504" y="371" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="521" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="538" y="303" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="555" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="538" y="337" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="555" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="538" y="371" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="555" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="572" y="303" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="589" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="572" y="337" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="589" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="572" y="371" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="589" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <text x="555" y="441" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#A34529" text-anchor="middle">(2, 1, 3)   −1</text>
+  <rect x="720" y="303" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="737" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="720" y="337" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="737" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="720" y="371" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="737" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="754" y="303" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="771" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="754" y="337" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="771" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="754" y="371" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="771" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="788" y="303" width="34" height="34" rx="0" fill="#FBEAE1" stroke="#C9D8E3" stroke-width="1" />
+  <text x="805" y="326" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#A34529" text-anchor="middle">1</text>
+  <rect x="788" y="337" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="805" y="360" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <rect x="788" y="371" width="34" height="34" rx="0" fill="#FFFFFF" stroke="#C9D8E3" stroke-width="1" />
+  <text x="805" y="394" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#6D8395" text-anchor="middle">0</text>
+  <text x="771" y="441" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#A34529" text-anchor="middle">(3, 2, 1)   −1</text>
+  <line x1="70" y1="279" x2="901" y2="279" stroke="#C9D8E3" stroke-width="1" stroke-linecap="round" />
+  <text x="495" y="506" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435B72" text-anchor="middle">Each term uses one entry from every row and column.</text>
+</svg>

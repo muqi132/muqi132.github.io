@@ -1,0 +1,1137 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MAN！ | MUQI</title><meta name="author" content="Muqi"><meta name="copyright" content="Muqi"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="行列式的公理化定义：多重线性、交错性与规范化 一、行列式为什么可以通过公理定义？ 初学行列式（Determinant）时，通常先见到二阶公式 (ad-bc)，再用余子式（Minor）递推或对所有排列求和。这些定义明确给出了应当计算的数，但把行列式写成元素的乘积之和以后，列交换为何变号、矩阵相乘时行列式为何相乘，都还需要解释。 另一种起点是把一个方阵（Square Matrix）看成一组有顺序的列向">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MAN！">
+<meta property="og:url" content="https://muqi132.github.io/2026/11/cdb3e71f48c2.html">
+<meta property="og:site_name" content="MUQI">
+<meta property="og:description" content="行列式的公理化定义：多重线性、交错性与规范化 一、行列式为什么可以通过公理定义？ 初学行列式（Determinant）时，通常先见到二阶公式 (ad-bc)，再用余子式（Minor）递推或对所有排列求和。这些定义明确给出了应当计算的数，但把行列式写成元素的乘积之和以后，列交换为何变号、矩阵相乘时行列式为何相乘，都还需要解释。 另一种起点是把一个方阵（Square Matrix）看成一组有顺序的列向">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://muqi132.github.io/img/MAN%EF%BC%81.png">
+<meta property="article:published_time" content="2026-11-23T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-23T10:18:23.235Z">
+<meta property="article:author" content="Muqi">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://muqi132.github.io/img/MAN%EF%BC%81.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MAN！",
+  "url": "https://muqi132.github.io/2026/11/cdb3e71f48c2.html",
+  "image": "https://muqi132.github.io/img/MAN%EF%BC%81.png",
+  "datePublished": "2026-11-23T00:00:00.000Z",
+  "dateModified": "2026-11-23T10:18:23.235Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Muqi",
+      "url": "https://muqi132.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/%E5%A4%B4%E5%83%8F-1.png"><link rel="canonical" href="https://muqi132.github.io/2026/11/cdb3e71f48c2.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.7.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        const data = { value }
+
+        if (ttl != null) {
+          data.expiry = Date.now() + ttl * 86400000
+        }
+
+        localStorage.setItem(key, JSON.stringify(data))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":true,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'MAN！',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><style>
+  /* 问题一：消除顶部图与内容区之间的分界线 */
+  #page-header.full_page {
+    box-shadow: none !important;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #page-header.full_page::after {
+    display: none !important;
+    background: transparent !important;
+  }
+  #content-inner {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  /* 首页和普通页面共用全页背景，避免重复裁切和明暗接缝 */
+  body:has(#web_bg) #page-header.full_page,
+  body:has(#web_bg) #page-header.not-home-page {
+    background-image: none !important;
+    background-color: transparent !important;
+  }
+  body:has(#web_bg) #page-header.full_page::before,
+  body:has(#web_bg) #page-header.not-home-page::before {
+    display: none !important;
+  }
+  body:has(#page-header.full_page) #web_bg::before,
+  body:has(#page-header.not-home-page) #web_bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    pointer-events: none;
+  }
+</style>
+<meta name="generator" content="Hexo 7.3.0"><style>
+  /* One fixed background and one mask keep the banner and page continuous. */
+  body:has(#web_bg) #page-header.post-bg {
+    background-image: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+  }
+  body:has(#web_bg) #page-header.post-bg::before,
+  body:has(#web_bg) #page-header.post-bg::after {
+    display: none !important;
+  }
+  body:has(#page-header.post-bg) #web_bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    pointer-events: none;
+  }
+</style></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/cover/cover-073.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/%E5%A4%B4%E5%83%8F-1.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">31</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">36</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/diary/"><i class="fa-fw fas fa-book"></i><span> 日记</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/cover/cover-073.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">MUQI</span></a><a class="nav-page-title" href="/"><span class="site-name">MAN！</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" href="/diary/"><i class="fa-fw fas fa-book"></i><span> 日记</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">MAN！</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-23T00:00:00.000Z" title="发表于 2026-11-23 08:00:00">2026-11-23</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-11-23T10:18:23.235Z" title="更新于 2026-11-23 18:18:23">2026-11-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/study/">study</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1>行列式的公理化定义：多重线性、交错性与规范化</h1>
+<h2 id="一、行列式为什么可以通过公理定义？">一、行列式为什么可以通过公理定义？</h2>
+<p>初学行列式（Determinant）时，通常先见到二阶公式 (ad-bc)，再用余子式（Minor）递推或对所有排列求和。这些定义明确给出了应当计算的数，但把行列式写成元素的乘积之和以后，列交换为何变号、矩阵相乘时行列式为何相乘，都还需要解释。</p>
+<p>另一种起点是把一个方阵（Square Matrix）看成一组<strong>有顺序的列向量</strong>。在实平面上，两列张成一个平行四边形。有向面积（Oriented Area）随任一边向量线性变化，交换两边会翻转定向（Orientation），标准单位正方形的有向面积固定为 (1)。例如，把单位正方形用下列矩阵变换，其面积变为 (3)，定向保持不变。</p>
+<p>[<br>
+A=\begin{pmatrix}2&amp;1\1&amp;2\end{pmatrix},\qquad<br>
+a_1=\begin{pmatrix}2\1\end{pmatrix},\quad<br>
+a_2=\begin{pmatrix}1\2\end{pmatrix}.<br>
+]</p>
+<p><img src="/img/study/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/man_01_geometry.svg" alt="单位正方形经矩阵 A 变换成为由列向量 (2,1) 和 (1,2) 张成、面积为 3 的平行四边形"></p>
+<p><em>图 1　两个面板使用相同的坐标比例。以 (a_1) 为底，底长为 (\sqrt{5})，而 (a_2) 的端点到直线 (2y-x=0) 的距离为 (3/\sqrt{5})，面积为 (3)。按二阶公式也可验证 (\det A=3)。第七部分将证明一般的体积缩放公式。</em></p>
+<p>这三个条件可以用纯代数语言表述，分别称为<strong>多重线性（Multilinearity）</strong>、<strong>交错性（Alternating Property）<strong>和</strong>规范化（Normalization）</strong>。本文用首字母 <strong>MAN</strong> 作助记。这个缩写并非各教材统一采用的正式术语。</p>
+<p>将矩阵的 (n) 列视为 (n) 个自变量，可以先规定 MAN，再找出这个函数的取值公式。于是需要分别回答两个问题：<strong>是否存在一个满足这三个条件的函数？如果存在，它是否唯一？</strong></p>
+<h2 id="二、MAN-三条基本性质">二、MAN 三条基本性质</h2>
+<p><strong>约定。</strong> 设 (\mathbb F) 为任意域（Field），(n\ge 1)，(e_1,\ldots,e_n) 为 (\mathbb F^n) 的有序标准基（Ordered Standard Basis）。考虑函数</p>
+<p>[<br>
+D:(\mathbb F<sup>n)</sup>n\longrightarrow\mathbb F,\qquad<br>
+(a_1,\ldots,a_n)\longmapsto D(a_1,\ldots,a_n).<br>
+]</p>
+<p>写 (A=(a_1,\ldots,a_n))，其中 (a_j) 始终是矩阵的第 (j) 列，简记 (D(A)=D(a_1,\ldots,a_n))。在第二至第四部分，先把 (D) 看成满足 MAN 的候选函数，在这个意义下用 (\det A) 表示 (D(A))。第五部分证明记号确实对应一个存在且唯一的函数。所有几何解释均取 (\mathbb F=\mathbb R)。</p>
+<h3 id="2-1-M：多重线性">2.1 M：多重线性</h3>
+<p><strong>公理 M。</strong> 对任意 (j\in{1,\ldots,n})，固定其他位置。对任意 (u,v\in\mathbb F^n) 及 (k\in\mathbb F)，有</p>
+<p>[<br>
+\begin{aligned}<br>
+D(a_1,\ldots,u+v,\ldots,a_n)<br>
+&amp;=D(a_1,\ldots,u,\ldots,a_n)<br>
++D(a_1,\ldots,v,\ldots,a_n),\<br>
+D(a_1,\ldots,ku,\ldots,a_n)<br>
+&amp;=kD(a_1,\ldots,u,\ldots,a_n).<br>
+\end{aligned}<br>
+]</p>
+<p>这里的 (u,v,ku) 都位于第 (j) 个位置。“多重”表示每个位置单独给出一个线性映射。矩阵加法会同时改变所有列，逐列展开通常会产生新旧列混合的项。矩阵整体乘 (k) 时，每一列各提出一个 (k)，所以</p>
+<p>[<br>
+\det(kA)=k^n\det A.<br>
+]</p>
+<p>例如，取二阶矩阵 (A=(e_1,0)) 和 (B=(0,e_2))。由 M 取 (k=0) 可知零列使函数值为零，因此 (\det A=\det B=0)。另一方面，(A+B=I_2)，由 N 得 (\det(A+B)=1)。这给出 (\det(A+B)\ne\det A+\det B) 的一个例子。</p>
+<p><img src="/img/study/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/man_02_multilinearity.svg" alt="底边 u 长 2，高为 v+w 的矩形按高度分成面积 2 和 4 的两个区域"></p>
+<p><em>图 2　固定 (u=(2,0)^T)，把第二列 (v+w=(0,3)^T) 沿同一方向分成 (v=(0,1)^T) 与 (w=(0,2)^T)。这次两段具有相同定向，因此 (D(u,v+w)=D(u,v)+D(u,w)=2+4=6)。</em></p>
+<h3 id="2-2-A：交错性">2.2 A：交错性</h3>
+<p><strong>公理 A。</strong> 若存在 (i\ne j) 使 (a_i=a_j)，则 (D(a_1,\ldots,a_n)=0)。</p>
+<p><strong>命题 1（交换变号）。</strong> 固定其余各列，把第 (i,j) 个位置依次记作 (u,v)。由 A 和 M，</p>
+<p>[<br>
+\begin{aligned}<br>
+0&amp;=D(\ldots,u+v,\ldots,u+v,\ldots)\<br>
+&amp;= D(\ldots,u,\ldots,u,\ldots)<br>
++D(\ldots,u,\ldots,v,\ldots)\<br>
+&amp;\quad+D(\ldots,v,\ldots,u,\ldots)<br>
++D(\ldots,v,\ldots,v,\ldots).<br>
+\end{aligned}<br>
+]</p>
+<p>首尾两项都有重复列，因而为零。移项得到</p>
+<p>[<br>
+D(\ldots,u,\ldots,v,\ldots)<br>
+=-D(\ldots,v,\ldots,u,\ldots).<br>
+]</p>
+<p>这里没有除以 (2)，所以推导同样适用于特征为 (2) 的域。在特征为 (2) 时，(-x=x)，仅要求交换后取负不能反过来保证重复列时为零。例如在这样的域上，二元函数 ((u,v)\mapsto u_1v_1) 对交换对称，但在 ((e_1,e_1)) 处取值为 (1)。</p>
+<p><strong>命题 2（零列与线性相关）。</strong> 若第 (j) 列为零，写成 (0a_j’)，由 M 得 (\det A=0D(\ldots,a_j’,\ldots)=0)。若各列线性相关（Linear Dependence），存在不全为零的 (\lambda_1,\ldots,\lambda_n) 使</p>
+<p>[<br>
+\sum_{i=1}^n\lambda_i a_i=0.<br>
+]</p>
+<p>取 (\lambda_j\ne0)，在域中解出 (a_j=-\sum_{i\ne j}(\lambda_i/\lambda_j)a_i)。用 (D_j(x)) 表示固定其他列、仅将第 (j) 列换为 (x) 的取值。由 M，</p>
+<p>[<br>
+\det A<br>
+=D_j(a_j)<br>
+=-\sum_{i\ne j}\frac{\lambda_i}{\lambda_j}D_j(a_i)<br>
+=0.<br>
+]</p>
+<p>最后一个等号来自 A，因为 (D_j(a_i)) 的第 (i) 列仍为 (a_i)，与其第 (j) 列相同。若 (n=1)，相关意味着唯一一列为零，结论同样成立。</p>
+<p><img src="/img/study/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/man_03_alternating.svg" alt="相同列向量时平行四边形压成线段；交换非共线的两列后，平行四边形相同而边界方向相反"></p>
+<p><em>图 3　左侧 (u=v=(1,1)^T) 时，四个顶点落在同一直线上。右侧沿 (0,u,u+v,v,0) 与 (0,v,u+v,u,0) 分别巡行，得到互为相反数的有向面积。</em></p>
+<h3 id="2-3-N：规范化">2.3 N：规范化</h3>
+<p><strong>公理 N。</strong> 标准基是 (e_1=(1,0,\ldots,0)<sup>T)、(e_2=(0,1,\ldots,0)</sup>T)，依此类推。规定</p>
+<p>[<br>
+D(e_1,e_2,\ldots,e_n)=1,\qquad\text{即}\qquad \det I_n=1.<br>
+]</p>
+<p>M 和 A 是齐次条件。零函数满足它们，把一个满足它们的函数乘任意标量，也仍满足它们。第 3.7 节将证明，一个交错多重线性函数在有序标准基上的取值决定其全部取值。N 把这个值固定为 (1)，因此确定标量倍数。在实数情形，这也规定了标准基的正定向及其对应的单位体积。</p>
+<p><img src="/img/study/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/man_04_normalization.svg" alt="标准单位立方体的三个从原点出发的棱分别是三个标准基向量，有向体积为 1"></p>
+<p><em>图 4　立方体是 ([0,1]^3)。从原点出发的三条有向棱按 (e_1,e_2,e_3) 排列，规范化规定 (D(e_1,e_2,e_3)=1)。</em></p>
+<h2 id="三、从-MAN-推导行列式的基本性质">三、从 MAN 推导行列式的基本性质</h2>
+<p>本部分仍在假定候选函数 (D) 满足 MAN 的前提下论证。列变换和三角矩阵的结论只需公理及其直接推论，转置使用第四部分将从公理推出的展开式，乘法则可以直接用一个比较引理证明。</p>
+<h3 id="3-1-列交换与行列式变号">3.1 列交换与行列式变号</h3>
+<p><strong>推论。</strong> 任意两列交换时，命题 1 给出</p>
+<p>[<br>
+\det(\ldots,a_i,\ldots,a_j,\ldots)<br>
+=-\det(\ldots,a_j,\ldots,a_i,\ldots).<br>
+]</p>
+<p>这对不相邻的列也成立，因为命题 1 的两个位置没有相邻限制。</p>
+<h3 id="3-2-列数乘">3.2 列数乘</h3>
+<p><strong>推论。</strong> 只把第 (j) 列乘以 (k) 时，公理 M 直接给出</p>
+<p>[<br>
+\det(a_1,\ldots,ka_j,\ldots,a_n)=k\det A.<br>
+]</p>
+<h3 id="3-3-列倍加">3.3 列倍加</h3>
+<p><strong>命题 3。</strong> 固定 (i\ne j)，将第 (j) 列的 (k) 倍加到第 (i) 列，行列式保持不变。</p>
+<p><strong>证明。</strong> 用 (D_i) 表示仅第 (i) 个位置可变的函数。由 M，</p>
+<p>[<br>
+D_i(a_i+ka_j)=D_i(a_i)+kD_i(a_j).<br>
+]</p>
+<p>后一项的第 (i) 和第 (j) 列相同，由 A 得 (D_i(a_j)=0)。因而左端等于 (D_i(a_i)=\det A)。此处 M 给出展开，A 消去新增的一项。</p>
+<h3 id="3-4-秩与列向量线性相关">3.4 秩与列向量线性相关</h3>
+<p><strong>定理 1。</strong> 对方阵 (A\in\mathbb F^{n\times n})，</p>
+<p>[<br>
+\operatorname{rank}(A)&lt;n\Longrightarrow \det A=0,\qquad<br>
+\det A\ne0 \iff \operatorname{rank}(A)=n.<br>
+]</p>
+<p><strong>证明。</strong> 秩（Rank）是列空间的维数。若秩小于 (n)，则 (n) 列线性相关，命题 2 给出 (\det A=0)。</p>
+<p>反过来，若秩为 (n)，则 (a_1,\ldots,a_n) 为一组基。把每个 (e_j) 写成这组基的线性组合，用 M 展开 (D(e_1,\ldots,e_n))。展开项中的每个 (D(a_{i_1},\ldots,a_{i_n})) 或者含重复列而为零，或者只与 (D(A)) 相差重排产生的符号。若 (D(A)=0)，所有项都为零，与 N 给出的 (D(e_1,\ldots,e_n)=1) 矛盾。</p>
+<h3 id="3-5-对角矩阵与三角矩阵">3.5 对角矩阵与三角矩阵</h3>
+<p><strong>定理 2。</strong> 对角矩阵（Diagonal Matrix）及上、下三角矩阵（Upper and Lower Triangular Matrices）的行列式都是主对角线元素之积。</p>
+<p><strong>证明。</strong> 对角矩阵的第 (j) 列是 (a_{jj}e_j)。从各列提出系数，再用 N，得</p>
+<p>[<br>
+\det\operatorname{diag}(a_{11},\ldots,a_{nn})<br>
+=D(a_{11}e_1,\ldots,a_{nn}e_n)<br>
+=\prod_{j=1}^n a_{jj}.<br>
+]</p>
+<p>上三角矩阵的第 (j) 列是 (\sum_{i=1}^j a_{ij}e_i)。按各列展开，可能保留下来的项满足 (i_j\le j) 且所有 (i_j) 互异。先有 (i_1=1)，再有 (i_2=2)，逐列推得 (i_j=j)。下三角矩阵时，(i_j\ge j)，从 (i_n=n) 逆向推得同一结论。两种情况下，唯一可能保留的项均为 (\left(\prod_j a_{jj}\right)D(e_1,\ldots,e_n))，所以结果成立，包括出现零对角元的情形。</p>
+<h3 id="3-6-转置">3.6 转置</h3>
+<p><strong>定理 3。</strong> 对任意方阵 (A)，都有 (\det(A^T)=\det A)，其中 (A^T) 称为 (A) 的转置（Transpose）。</p>
+<p><strong>证明。</strong> 第 4.2 至 4.3 节从 MAN 独立推出了等价的列指标和行指标展开式，其中不使用转置性质。用列指标形式展开 (A^T)，交换条目的下标，再认出 (A) 的行指标形式，</p>
+<p>[<br>
+\begin{aligned}<br>
+\det(A^T)<br>
+&amp;=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)<br>
+\prod_{j=1}^n (A^T)<em>{\sigma(j),j}\<br>
+&amp;=\sum</em>{\sigma\in S_n}\operatorname{sgn}(\sigma)<br>
+\prod_{j=1}^n a_{j,\sigma(j)}<br>
+=\det A.<br>
+\end{aligned}<br>
+]</p>
+<p>由此可把 (A) 的行操作视为 (A^T) 的列操作。第六部分列出相应规则。</p>
+<h3 id="3-7-行列式的乘法性质">3.7 行列式的乘法性质</h3>
+<p><strong>引理（标准基取值决定交错多重线性形式）。</strong> 若 (D) 满足 MAN，且 (F:(\mathbb F<sup>n)</sup>n\to\mathbb F) 是任意交错多重线性形式（Alternating Multilinear Form），则</p>
+<p>[<br>
+F(v_1,\ldots,v_n)=F(e_1,\ldots,e_n),D(v_1,\ldots,v_n).<br>
+]</p>
+<p><strong>证明。</strong> 记 (c=F(e_1,\ldots,e_n))，设 (G=F-cD)。函数 (G) 也满足 M 和 A，且由 N 知 (G(e_1,\ldots,e_n)=0)。对任何标准基向量组成的有序向量组 ((e_{i_1},\ldots,e_{i_n}))，若有重复，则由 A 知 (G) 的取值为零。若无重复，则通过若干次交换可排回标准基顺序，每次按命题 1 变号，所以取值仍为零。任意向量都可以用标准基展开。由多重线性，(G) 在任意一组向量上的取值都是上述基向量组取值的线性组合，所以恒为零。</p>
+<p><strong>定理 4（乘法定理）。</strong> 若 (A,B\in\mathbb F^{n\times n})，则</p>
+<p>[<br>
+\boxed{\det(AB)=\det(A)\det(B)}.<br>
+]</p>
+<p><strong>证明。</strong> 固定 (A)，定义</p>
+<p>[<br>
+F_A(v_1,\ldots,v_n)=D(Av_1,\ldots,Av_n).<br>
+]</p>
+<p>由于 (v\mapsto Av) 线性，(F_A) 对每个位置分别线性。若两列输入相同，则两列像也相同，故 (F_A) 有交错性。又因 (Ae_j=a_j)，</p>
+<p>[<br>
+F_A(e_1,\ldots,e_n)=D(a_1,\ldots,a_n)=\det A.<br>
+]</p>
+<p>用引理取 (F=F_A)，再令 (v_j=b_j) 为 (B) 的第 (j) 列，得到</p>
+<p>[<br>
+\det(AB)=D(Ab_1,\ldots,Ab_n)<br>
+=F_A(b_1,\ldots,b_n)=(\det A)(\det B).<br>
+]</p>
+<p>该证明包括奇异矩阵（Singular Matrix），即没有逆矩阵的方阵。比较引理允许 (c=0)，全程不需要除以 (\det A)。在实平面中，可以用下面的复合变换直观理解乘法。</p>
+<p>[<br>
+\mathbb R^2\xrightarrow{B}\mathbb R^2\xrightarrow{A}\mathbb R^2,<br>
+\qquad<br>
+AB=\begin{pmatrix}1&amp;1\0&amp;1\end{pmatrix}<br>
+\begin{pmatrix}2&amp;0\0&amp;1\end{pmatrix}<br>
+=\begin{pmatrix}2&amp;1\0&amp;1\end{pmatrix}.<br>
+]</p>
+<p><img src="/img/study/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/man_06_multiplicativity.svg" alt="单位正方形先经 B 拉伸成面积 2 的矩形，再经 A 剪切成面积仍为 2 的平行四边形"></p>
+<p><em>图 6　按从左到右的操作顺序，先作用 (B=\begin{pmatrix}2&amp;0\0&amp;1\end{pmatrix})，再作用 (A=\begin{pmatrix}1&amp;1\0&amp;1\end{pmatrix})。三图比例相同，最终两列为 ((2,0)<sup>T,(1,1)</sup>T)，恰是 (AB) 的列。面积缩放因子依次为 (2,1)。</em></p>
+<h3 id="3-8-可逆性">3.8 可逆性</h3>
+<p><strong>推论。</strong> 对 (n) 阶方阵 (A)，</p>
+<p>[<br>
+A\text{ 可逆}\iff \operatorname{rank}(A)=n<br>
+\iff \det A\ne0.<br>
+]</p>
+<p><strong>证明。</strong> 若 (A) 可逆，乘法定理与 N 给出 (1=\det(AA^{-1})=(\det A)(\det A^{-1}))，故 (\det A\ne0)。若 (\det A\ne0)，由定理 1 知 (A) 的列构成一组基，因此变换 (x\mapsto Ax) 双射，(A) 可逆。同时可得 (\det(A^{-1})=(\det A)^{-1})。</p>
+<h2 id="四、MAN-与-Leibniz-公式">四、MAN 与 Leibniz 公式</h2>
+<h3 id="4-1-置换的逆序数与符号">4.1 置换的逆序数与符号</h3>
+<p><strong>定义。</strong> 置换（Permutation）是集合 ({1,\ldots,n}) 到自身的双射，全体置换构成对称群（Symmetric Group）(S_n)。以 (\sigma) 的单行记法 ((\sigma(1),\ldots,\sigma(n))) 定义逆序数（Inversion Number）和符号函数（Sign Function）：</p>
+<p>[<br>
+N(\sigma)=#{(p,q):1\le p&lt;q\le n,\ \sigma(p)&gt;\sigma(q)},<br>
+\qquad<br>
+\operatorname{sgn}(\sigma)=(-1)^{N(\sigma)}.<br>
+]</p>
+<p>符号先作为整数 (1) 或 (-1) 定义。当它是 (\mathbb F) 中的系数时，取对应的域元素。在特征为 (2) 的域中，这两个整数对应同一个域元素，但置换本身仍有奇偶之分。</p>
+<p><strong>引理（交换与取逆）。</strong> 交换单行记法中任意两个位置，置换符号取反。取逆置换时符号不变。</p>
+<p><strong>证明。</strong> 交换相邻两项时，其他元素与这两项形成的逆序数之和不变，只有被交换两项之间的逆序关系翻转，逆序数恰改变 (1) 或 (-1)。交换第 (p) 与第 (q) 个位置（(p&lt;q)）可先用 (q-p) 次相邻交换把第 (p) 项移到第 (q) 个位置，再用 (q-p-1) 次把原来的第 (q) 项移到第 (p) 个位置。共 (2(q-p)-1) 次，是奇数。</p>
+<p>若 ((p,q)) 是 (\sigma) 的逆序对，则 ((\sigma(q),\sigma(p))) 是 (\sigma^{-1}) 的逆序对，因为 (\sigma(q)&lt;\sigma(p))，但 (\sigma<sup>{-1}(\sigma(q))=q&gt;p=\sigma</sup>{-1}(\sigma(p)))。这个对应可逆，因此 (N(\sigma^{-1})=N(\sigma))，特别有</p>
+<p>[<br>
+\operatorname{sgn}(\sigma^{-1})=\operatorname{sgn}(\sigma).<br>
+]</p>
+<h3 id="4-2-从标准基展开得到列指标公式">4.2 从标准基展开得到列指标公式</h3>
+<p><strong>定理 5（Leibniz 公式，Leibniz Formula）。</strong> 若 (D) 满足 MAN，令 (A=(a_{ij})_{n\times n})，则</p>
+<p>[<br>
+\boxed{\det A=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)<br>
+\prod_{j=1}^n a_{\sigma(j),j}}.<br>
+]</p>
+<p><strong>证明。</strong></p>
+<ol>
+<li>
+<p><strong>逐列展开。</strong> 第 (j) 列是 (a_j=\sum_{i=1}^n a_{ij}e_i)。逐次运用 M 的加法与数乘规则，第 (j) 个位置各选一个基向量，得到</p>
+<p>[<br>
+\begin{aligned}<br>
+\det A<br>
+&amp;=D\left(\sum_{i_1=1}^n a_{i_1,1}e_{i_1},<br>
+\ldots,\sum_{i_n=1}^n a_{i_n,n}e_{i_n}\right)\<br>
+&amp;=\sum_{i_1=1}<sup>n\cdots\sum_{i_n=1}</sup>n<br>
+\left(\prod_{j=1}^n a_{i_j,j}\right)<br>
+D(e_{i_1},\ldots,e_{i_n}).<br>
+\end{aligned}<br>
+]</p>
+</li>
+<li>
+<p><strong>消去重复下标。</strong> 若 (i_p=i_q) 且 (p\ne q)，则相应的两个标准基向量相同，由 A 该项为零。其余 (n) 个下标互异，且都在 ({1,\ldots,n}) 中，因此恰好各出现一次。它们与 (\sigma(j)=i_j) 所定义的置换一一对应。</p>
+</li>
+<li>
+<p><strong>确定置换系数。</strong> 单行序列 ((\sigma(1),\ldots,\sigma(n))) 每消去一个相邻逆序，逆序数减少 (1)。只要序列还未递增，就有相邻逆序。于是经过恰好 (N(\sigma)) 次交换，基向量组排成 ((e_1,\ldots,e_n))。命题 1 与 N 给出</p>
+<p>[<br>
+D(e_{\sigma(1)},\ldots,e_{\sigma(n)})<br>
+=(-1)^{N(\sigma)}D(e_1,\ldots,e_n)<br>
+=\operatorname{sgn}(\sigma).<br>
+]</p>
+<p>若标准基取值为 (c)，这里的系数就会是 (c,\operatorname{sgn}(\sigma))。N 正是将公共因子定为 (1) 的条件。</p>
+</li>
+</ol>
+<p>将这些系数代回展开式即可。第 (j) 个位置对应第 (j) 列，(\sigma(j)) 选择的是<strong>行号</strong>，所以元素写成 (a_{\sigma(j),j})。</p>
+<p><img src="/img/study/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0/man_05_leibniz.svg" alt="六个三阶置换矩阵按正负分组，每个矩阵的三个标记恰好各占一行一列"></p>
+<p><em>图 5　每个小格图的行号从上向下、列号从左向右。色块标出第 (j) 列选取第 (\sigma(j)) 行。三阶时 (\lvert S_3\rvert=3!=6)，其中三个偶置换系数为 (+1)，三个奇置换系数为 (-1)。</em></p>
+<h3 id="4-3-等价的行指标公式与低阶展开">4.3 等价的行指标公式与低阶展开</h3>
+<p>设 (\tau=\sigma^{-1})。在乘积中用 (i=\sigma(j)) 重编号，于是 (j=\tau(i))。由于域乘法可交换，</p>
+<p>[<br>
+\prod_{j=1}^{n}a_{\sigma(j),j}<br>
+=\prod_{i=1}^{n}a_{i,\tau(i)}.<br>
+]</p>
+<p>置换取逆是 (S_n) 上的双射，且保留符号，故求和得到</p>
+<p>[<br>
+\boxed{\det A=\sum_{\tau\in S_n}\operatorname{sgn}(\tau)<br>
+\prod_{i=1}^{n}a_{i,\tau(i)}}.<br>
+]</p>
+<p>这是同一个展开式的另一种重编号。此处使用行指标组织乘积，公理和证明仍然以列为自变量。</p>
+<p>二阶只有恒等置换和对换，得</p>
+<p>[<br>
+\det\begin{pmatrix}a&amp;b\c&amp;d\end{pmatrix}=ad-bc.<br>
+]</p>
+<p>三阶用行指标形式，按图 5 的奇偶性分组，得到</p>
+<p>[<br>
+\begin{aligned}<br>
+\det A={}&amp;a_{11}a_{22}a_{33}<br>
++a_{12}a_{23}a_{31}<br>
++a_{13}a_{21}a_{32}\<br>
+&amp;-a_{12}a_{21}a_{33}<br>
+-a_{13}a_{22}a_{31}<br>
+-a_{11}a_{23}a_{32}.<br>
+\end{aligned}<br>
+]</p>
+<p>一般 (n) 阶公式正是对 (S_n) 求和。在化简之前有 (n!) 个带符号的乘积，每个乘积各从每行、每列取一个元素。三阶的六项画法不能机械推广到高阶。</p>
+<h2 id="五、MAN-的存在性与唯一性">五、MAN 的存在性与唯一性</h2>
+<p>唯一性（Uniqueness）断言至多存在一个满足 MAN 的函数。存在性（Existence）断言至少存在一个。第四部分先从假设推出取值表达式，随后还需验证这个表达式确实满足假设。</p>
+<h3 id="5-1-唯一性：任意两个候选函数都相等">5.1 唯一性：任意两个候选函数都相等</h3>
+<p><strong>定理 6。</strong> 满足 MAN 的函数至多有一个。</p>
+<p><strong>证明。</strong> 任取两个满足 MAN 的函数 (D_1,D_2)，固定任意 (A)。对 (r=1,2)，各用 M 将各列在标准基下展开：</p>
+<p>[<br>
+D_r(A)=\sum_{(i_1,\ldots,i_n)\in{1,\ldots,n}^n}<br>
+\left(\prod_{j=1}^n a_{i_j,j}\right)<br>
+D_r(e_{i_1},\ldots,e_{i_n}).<br>
+]</p>
+<p>系数 (\prod_j a_{i_j,j}) 只由矩阵 (A) 决定。如果基向量组含有重复指标，则由 A 知 (D_1,D_2) 在该组上的取值都为零。指标互异时，写 (i_j=\sigma(j))。如第 4.2 节所示，把这个向量组按 (N(\sigma)) 次相邻交换排成标准基。两函数在每次交换时都取负，并且按照 N 在最终的标准基组上都取 (1)。因此两函数在该组上的取值都是 (\operatorname{sgn}(\sigma))。逐项比较可得</p>
+<p>[<br>
+D_1(A)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)<br>
+\prod_{j=1}^{n}a_{\sigma(j),j}=D_2(A).<br>
+]</p>
+<p>因为 (A) 任意，两个候选函数相同。这个比较只用候选函数必须满足的条件，尚未假定存在。</p>
+<h3 id="5-2-存在性：验证排列和满足三条公理">5.2 存在性：验证排列和满足三条公理</h3>
+<p><strong>定理 7。</strong> 存在满足 MAN 的函数。</p>
+<p><strong>证明。</strong> 对任意列向量组成的 (A=(a_{ij}))，直接定义</p>
+<p>[<br>
+L(A)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)<br>
+\prod_{j=1}^{n}a_{\sigma(j),j}.<br>
+]</p>
+<p>这是一个有限和，因而在任何域上都有定义。</p>
+<ol>
+<li><strong>M。</strong> 固定第 (j) 列以外的各列。对每个 (\sigma)，其中的 (a_{\sigma(j),j}) 是第 (j) 列的一个坐标函数，其余因子为常数。坐标函数关于该列线性，固定标量倍及有限和仍线性，所以 (L) 对第 (j) 列有加法性与齐次性。由于 (j) 任意，得到多重线性。</li>
+<li><strong>A。</strong> 若第 (p,q) 列相同（(p\ne q)），令 (\pi=(p\ q)) 为这两个位置的对换（Transposition）。把 (\sigma) 与 (\sigma\circ\pi) 配对。右复合 (\pi) 交换单行序列的第 (p,q) 项。(\pi^2) 是恒等置换，且因为 (\sigma) 为单射，这个配对没有不动点。设重复列的坐标为 (b_i=a_{ip}=a_{iq})，则两项两列处的因子分别为 (b_{\sigma(p)}b_{\sigma(q)}) 与 (b_{\sigma(q)}b_{\sigma(p)})，其余因子相同。根据第 4.1 节引理，两个置换的符号互为相反数，所以每对项的和为零。即使特征为 (2)，一个域元素和它的加法逆元之和仍为零。</li>
+<li><strong>N。</strong> 对 (I_n)，第 (j) 列只有第 (j) 个坐标为 (1)。所以乘积要非零，必须对每个 (j) 有 (\sigma(j)=j)。恒等置换的符号与乘积都等于 (1)，故 (L(I_n)=1)。</li>
+</ol>
+<p>这样 (L) 同时满足三条公理。</p>
+<h3 id="5-3-定义：行列式">5.3 定义：行列式</h3>
+<p><strong>定义。</strong> 在给定的有序标准基下，定义 (n) 阶行列式为唯一满足 M、A、N 的 (n) 重线性函数，记作 (\det A=D(a_1,\ldots,a_n))。定理 6、7 使这个定义成立，并说明它的值就是 Leibniz 公式给出的 (L(A))。第三、四部分对候选函数证明的结果，由此都适用于行列式。</p>
+<h2 id="六、行列式的其他重要性质">六、行列式的其他重要性质</h2>
+<h3 id="6-1-行列对称性、初等矩阵与基本运算">6.1 行列对称性、初等矩阵与基本运算</h3>
+<p>转置定理 (\det(A^T)=\det A) 允许把每个已证的列操作转换为行操作。因此同一种行、列操作有相同的因子。</p>
+<table>
+<thead>
+<tr>
+<th>单次操作</th>
+<th>行列式如何变化</th>
+<th>证明所用结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交换两列或两行</td>
+<td>乘以 (-1)</td>
+<td>列用 M、A，行再用转置定理</td>
+</tr>
+<tr>
+<td>一列或一行乘 (k)</td>
+<td>乘以 (k)</td>
+<td>列用 M，行再用转置定理</td>
+</tr>
+<tr>
+<td>一列或一行加上另一列或行的 (k) 倍</td>
+<td>保持不变</td>
+<td>列用 M、A，行再用转置定理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>推论（初等矩阵）。</strong> 初等矩阵（Elementary Matrix）可由单位矩阵施行一次初等行变换得到。由 N 和表中规则，交换型、数乘型和倍加型初等矩阵的行列式分别为 (-1,k,1)。数乘型初等矩阵要求 (k\ne0)，表中 (k=0) 的数乘公式仍然成立，只是该操作不再可逆。</p>
+<p>若 (E) 是把一种行操作施加到 (I_n) 所得的矩阵，则左乘 (EA) 对 (A) 作该行操作，右乘 (AE) 作相应的列操作。具体地，若 (E=I_n+k e_i e_j^T) 且 (i\ne j)，则 (EA=A+k e_i(e_j^TA)) 把第 (j) 行的 (k) 倍加到第 (i) 行，而 (AE=A+k(Ae_i)e_j^T) 把第 (i) 列的 (k) 倍加到第 (j) 列。乘法定理给出 (\det(EA)=\det(AE)=\det E\det A)。这也解释了为何消元时可跟踪各步的因子，再用三角矩阵的对角线乘积计算行列式。</p>
+<p>可逆性与秩的等价条件已在第 3.8 节建立。对方阵，(\det A=0) 等价于 (A) 奇异，也等价于列秩小于矩阵阶数。</p>
+<h3 id="6-2-余子式、代数余子式与-Laplace-展开">6.2 余子式、代数余子式与 Laplace 展开</h3>
+<p><strong>定义。</strong> 设 (A_{ij}) 是从 (A) 删除第 (i) 行和第 (j) 列得到的矩阵，剩余行列均保留原顺序。元素 (a_{ij}) 的余子式与代数余子式（Cofactor）分别为</p>
+<p>[<br>
+M_{ij}=\det A_{ij},\qquad C_{ij}=(-1)^{i+j}M_{ij}.<br>
+]</p>
+<p>当 (n=1) 时，约定 (0) 阶行列式为 (1)，使下述展开仍成立。这个数对应空乘积，与正阶零矩阵的行列式不同。</p>
+<p><strong>定理 8（Laplace 展开，Laplace Expansion）。</strong> 对任意固定的列号 (j) 和行号 (i)，分别有</p>
+<p>[<br>
+\det A=\sum_{i’=1}^n a_{i’j}C_{i’j},<br>
+\qquad<br>
+\det A=\sum_{j’=1}^n a_{ij’}C_{ij’}.<br>
+]</p>
+<p><strong>证明。</strong> 当 (n=1) 时，删去唯一行列后只剩空乘积，两式均直接成立。以下设 (n\ge2)。先固定第 (j) 列，将 Leibniz 公式按 (\sigma(j)=i) 分组。每组都含因子 (a_{ij})。删去第 (j) 个位置及值 (i)，对剩余行、列指标分别按原顺序重新编号，就得到 (S_{n-1}) 中的一个置换 (\tau)，且这个对应可逆。</p>
+<p>记 (s=#{k&lt;j:\sigma(k)&lt;i})。涉及位置 (j) 的逆序有两类：左侧大于 (i) 的有 (j-1-s) 个，右侧小于 (i) 的有 (i-1-s) 个。其余逆序由重新编号保持，恰为 (N(\tau))。故</p>
+<p>[<br>
+N(\sigma)=N(\tau)+i+j-2-2s,\qquad<br>
+\operatorname{sgn}(\sigma)=(-1)^{i+j}\operatorname{sgn}(\tau).<br>
+]</p>
+<p>于是 (\sigma(j)=i) 这一组的贡献为 (a_{ij}(-1)^{i+j}\det A_{ij}=a_{ij}C_{ij})。对 (i) 求和得到按列展开。对 (A^T) 的第 (i) 列使用按列展开。删去 (A^T) 的第 (j) 行、第 (i) 列得到 ((A_{ij})^T)，它与 (A_{ij}) 的行列式相等。因此 (A^T) 在位置 ((j,i)) 的代数余子式就是 (C_{ij})，由此得到 (A) 的按行展开。</p>
+<h4 id="拉普拉斯定理：按多行或多列展开">拉普拉斯定理：按多行或多列展开</h4>
+<p>《线性代数》第 2 版第 82 页「延展阅读」将按任意 (k) 行或列展开称为<strong>拉普拉斯定理</strong>。这里把教材中的 (k) 阶子式及其代数余子式明确写成指标集合的形式。</p>
+<p><strong>定理 8 的推广（广义拉普拉斯展开）。</strong> 设 (A=(a_{ij})\in\mathbb F^{n\times n})，记 ([n]={1,\ldots,n})。固定一个含有 (k) 个指标的行指标集合 (I\subseteq[n])，其中 (1\le k\le n-1)。对每一个含有 (k) 个指标的列指标集合 (J\subseteq[n])，记 (I^c=[n]\setminus I) 和 (J^c=[n]\setminus J)。按升序将 (I,J) 分别列为 ((i_1,\ldots,i_k))、((j_1,\ldots,j_k))，令</p>
+<p>[<br>
+\sum I=\sum_{r=1}^k i_r,\qquad \sum J=\sum_{r=1}^k j_r.<br>
+]</p>
+<p>记 (A[I,J]) 为按升序选取行 (I)、列 (J) 所得的 (k) 阶子矩阵。补子矩阵 (A[I<sup>c,J</sup>c]) 按同样的升序约定取行、列。前者的行列式是 (k) 阶子式，后者的行列式是它的<strong>余子式</strong>，也称补子式。该子式的代数余子式等于补子式乘以符号因子 ((-1)^{\sum I+\sum J})。固定 (I)，沿全部 (\binom{n}{k}) 个 (J) 展开，得到</p>
+<p>[<br>
+\boxed{\displaystyle<br>
+\det A=\sum_{\substack{J\subseteq[n]\\lvert J\rvert=k}}<br>
+(-1)^{\sum I+\sum J}\det A[I,J],\det A[I<sup>c,J</sup>c]}.<br>
+]</p>
+<p><strong>证明。</strong> 使用第 4.3 节的行指标形式。置换 (\sigma) 为第 (i) 行选取第 (\sigma(i)) 列。按 (\sigma(I)=J) 将所有置换分组，则同一组中必有 (\sigma(I<sup>c)=J</sup>c)。</p>
+<p><strong>确定符号。</strong> 令 (\rho_I) 为按「先 (I)，后 (I^c)」依次列出指标所得的置换，每一块内部按升序排列。相应定义 (\rho_J)。在 (\rho_I) 中，(i_r) 只有与排在后一块、且小于 (i_r) 的元素才构成逆序。这样的元素共有 (i_r-1-(r-1)=i_r-r) 个。所以</p>
+<p>[<br>
+N(\rho_I)=\sum_{r=1}^k(i_r-r),\qquad<br>
+N(\rho_J)=\sum_{r=1}^k(j_r-r).<br>
+]</p>
+<p>这里用到置换符号的乘法规则。若 (\eta) 经 (N(\eta)) 次相邻位置交换排为恒等置换，则把同一串位置交换作用于 (\pi\circ\eta)，所得置换为 (\pi)。由第 4.1 节的交换变号规则，(\operatorname{sgn}(\pi\circ\eta)=\operatorname{sgn}(\pi)\operatorname{sgn}(\eta))。</p>
+<p>在按块重编号后，(\widetilde\sigma=\rho_J^{-1}\circ\sigma\circ\rho_I) 将前 (k) 个位置映到前 (k) 个位置，后 (n-k) 个位置也映到自身这一块。把两块内的置换分别记为 (\alpha\in S_k) 和 (\beta\in S_{n-k})。(\widetilde\sigma) 没有跨块逆序，所以它的符号为 (\operatorname{sgn}(\alpha)\operatorname{sgn}(\beta))。由 (\sigma=\rho_J\circ\widetilde\sigma\circ\rho_I^{-1}) 及取逆不改变符号，</p>
+<p>[<br>
+\begin{aligned}<br>
+\operatorname{sgn}(\sigma)<br>
+&amp;=(-1)^{N(\rho_I)+N(\rho_J)}<br>
+\operatorname{sgn}(\alpha)\operatorname{sgn}(\beta)\<br>
+&amp;=(-1)^{\sum I+\sum J}\operatorname{sgn}(\alpha)\operatorname{sgn}(\beta),<br>
+\end{aligned}<br>
+]</p>
+<p>因为 (N(\rho_I)+N(\rho_J)=\sum I+\sum J-k(k+1))，而 (k(k+1)) 是偶数。</p>
+<p><strong>拆分乘积与求和。</strong> 将 (I<sup>c,J</sup>c) 分别按升序列为 ((i’<em>1,\ldots,i’</em>{n-k}))、((j’<em>1,\ldots,j’</em>{n-k}))。给定 (J)，每个 ((\alpha,\beta)) 唯一决定一个属于该组的 (\sigma)，其两块分别满足 (\sigma(i_r)=j_{\alpha®}) 和 (\sigma(i’<em>s)=j’</em>{\beta(s)})。因此该组的贡献为</p>
+<p>[<br>
+\begin{aligned}<br>
+&amp;\sum_{\substack{\sigma\in S_n\\sigma(I)=J}}<br>
+\operatorname{sgn}(\sigma)\prod_{i=1}^n a_{i,\sigma(i)}\<br>
+&amp;\quad=(-1)^{\sum I+\sum J}<br>
+\left(\sum_{\alpha\in S_k}\operatorname{sgn}(\alpha)<br>
+\prod_{r=1}^k a_{i_r,j_{\alpha®}}\right)<br>
+\left(\sum_{\beta\in S_{n-k}}\operatorname{sgn}(\beta)<br>
+\prod_{s=1}^{n-k}a_{i’<em>s,j’</em>{\beta(s)}}\right)\<br>
+&amp;\quad=(-1)^{\sum I+\sum J}\det A[I,J],\det A[I<sup>c,J</sup>c].<br>
+\end{aligned}<br>
+]</p>
+<p>两个括号分别是两个子矩阵的 Leibniz 展开。对全部 (J) 求和即得结论。</p>
+<p><strong>按列展开与一阶情形。</strong> 对 (A^T) 按固定的 (k) 个行指标 (J) 展开。利用 (A<sup>T[J,I]=A[I,J]</sup>T) 及补子矩阵的对应关系，再用转置保持行列式，就得到固定 (J) 的按列形式</p>
+<p>[<br>
+\det A=\sum_{\substack{I\subseteq[n]\\lvert I\rvert=k}}<br>
+(-1)^{\sum I+\sum J}\det A[I,J],\det A[I<sup>c,J</sup>c].<br>
+]</p>
+<p>当 (k=1) 且 (I={i}) 时，(J={j}) 对应的子式为 (a_{ij})，带符号的补子式就是 (C_{ij})，故广义展开退化为普通的按第 (i) 行展开。固定 (J={j}) 时同理得到普通的按第 (j) 列展开。</p>
+<p><strong>例（按第 1、3 行展开）。</strong> 在 (\mathbb R) 上取</p>
+<p>[<br>
+A=\begin{pmatrix}1&amp;2&amp;0\3&amp;1&amp;4\2&amp;1&amp;1\end{pmatrix},<br>
+\qquad I={1,3},\qquad I^c={2}.<br>
+]</p>
+<p>此处 (\sum I=4)。每组选取两列，所得二阶子式的余子式就是第 2 行未选列上的元素。</p>
+<table>
+<thead>
+<tr>
+<th>列指标 (J)</th>
+<th>二阶子式 (\det A[I,J])</th>
+<th>余子式 (\det A[I<sup>c,J</sup>c])</th>
+<th>符号 ((-1)^{\sum I+\sum J})</th>
+<th>该项贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>({1,2})</td>
+<td>(1\cdot1-2\cdot2=-3)</td>
+<td>(a_{23}=4)</td>
+<td>((-1)^7=-1)</td>
+<td>(12)</td>
+</tr>
+<tr>
+<td>({1,3})</td>
+<td>(1\cdot1-0\cdot2=1)</td>
+<td>(a_{22}=1)</td>
+<td>((-1)^8=1)</td>
+<td>(1)</td>
+</tr>
+<tr>
+<td>({2,3})</td>
+<td>(2\cdot1-0\cdot1=2)</td>
+<td>(a_{21}=3)</td>
+<td>((-1)^9=-1)</td>
+<td>(-6)</td>
+</tr>
+</tbody>
+</table>
+<p>所以 (\det A=12+1-6=7)。</p>
+<h3 id="6-3-伴随矩阵">6.3 伴随矩阵</h3>
+<p><strong>定义。</strong> 将代数余子式排成矩阵，再转置，得到伴随矩阵（Adjugate Matrix）：</p>
+<p>[<br>
+\operatorname{adj}(A)=(C_{ji})_{1\le i,j\le n}.<br>
+]</p>
+<p><strong>定理 9。</strong> 对任意 (n) 阶方阵 (A)，</p>
+<p>[<br>
+A\operatorname{adj}(A)=\operatorname{adj}(A)A=(\det A)I_n.<br>
+]</p>
+<p><strong>证明。</strong> 左侧第一个乘积的 ((i,j)) 元为 (\sum_{k=1}^n a_{ik}C_{jk})。若 (i=j)，这是 (\det A) 按第 (j) 行展开。若 (i\ne j)，把 (A) 的第 (j) 行替换成第 (i) 行。新矩阵按第 (j) 行展开时，删去第 (j) 行得到的各个余子式均未改变，所以展开式正是这项和。新矩阵含有两个相同行，由转置定理和 A 得其行列式为零。于是 (A\operatorname{adj}(A)=(\det A)I_n)。</p>
+<p>对第二个乘积，其 ((i,j)) 元为 (\sum_{k=1}^n C_{ki}a_{kj})。当 (i=j) 时按第 (i) 列展开。当 (i\ne j) 时它是把第 (i) 列换成第 (j) 列后再沿第 (i) 列展开的行列式，余子式未变且新矩阵有重复列。两种情形分别给出 (\det A) 和 (0)。当 (\det A\ne0) 时，恒等式给出 (A^{-1}=(\det A)^{-1}\operatorname{adj}(A))。</p>
+<h3 id="6-4-秩与非零子式">6.4 秩与非零子式</h3>
+<p><strong>推论。</strong> 对一般 (m\times n) 矩阵，秩等于其非零方形子式的最大阶数，这里规定零矩阵的最大阶数为 (0)。此处的方形子式是从矩阵选取等量的行与列后所得方阵的行列式。</p>
+<p><strong>证明。</strong> 若某个 (k) 阶子式非零，则对应的 (k) 个列向量限制在所选行上仍线性无关，所以原矩阵中的这 (k) 列线性无关，秩至少为 (k)。反过来，设矩阵的秩为 (r&gt;0)，取 (r) 个线性无关的列形成 (m\times r) 矩阵 (U)。这些列给出方程 (Ux=0) 只有零解。若 (U) 的各行在 (\mathbb F^r) 中只张成维数小于 (r) 的子空间，取该行空间的一组基，令这些基行与 (x) 的乘积同时为零。方程数小于未知数数目，有非零解，且这个解同时使 (Ux=0)，矛盾。因此可在 (U) 中选出 (r) 个线性无关的行，所成 (r) 阶方阵满秩。按定理 1，它的行列式非零。</p>
+<p>此处的秩判据使用已经建立的方阵非零行列式判据。Laplace 展开依赖 Leibniz 公式，伴随矩阵恒等式又用到了 Laplace 展开与重复行、列时的消失规则。</p>
+<h2 id="七、行列式的几何意义">七、行列式的几何意义</h2>
+<p>本部分在标准定向的实欧氏空间 (\mathbb R^n) 中讨论。以 (A) 的列向量为有序棱向量的平行多面体为</p>
+<p>[<br>
+P(A)=\left{\sum_{j=1}^n t_j a_j:0\le t_j\le1\right}<br>
+=A[0,1]^n.<br>
+]</p>
+<p>在二维，(P(A)) 是平行四边形，可能退化。在三维，它是平行六面体。对任意 (n)，其 (n) 维体积（Volume）为</p>
+<p>[<br>
+\boxed{\operatorname{Vol}_n(P(A))=\lvert \det A\rvert}.<br>
+]</p>
+<p><strong>证明。</strong> 先说明正交变换保体积的依据。若 (Q^TQ=I_n)，则</p>
+<p>[<br>
+\langle Qx,Qy\rangle=x<sup>TQ</sup>TQy=\langle x,y\rangle.<br>
+]</p>
+<p>令 (x=y) 得到长度不变。对非零向量，夹角的余弦是内积除以两向量长度之积，因而夹角也不变。特别地，(|Qx-Qy|=|x-y|)，所以 (Q) 是双射的欧氏等距变换。</p>
+<p>体积不变性可以从欧氏体积本身推出。把 (E\mapsto\operatorname{Vol}_n(QE)) 看成定义在 Borel 集上的测度。它在有界集合上有限，而且平移 (E) 只会平移 (QE)，故这个测度平移不变。这样的测度与通常的欧氏体积只差一个常数因子。事实上，等分半开单位立方体并用平移不变性可确定每个网格小立方体的测度。它们给出所有有理端点半开长方体的测度，而这些长方体生成 Borel 集。由于 (Q) 把以原点为中心的单位球映为自身，单位球的体积有限且为正，这个常数必为 (1)。</p>
+<p>若列向量线性相关，(P(A)) 落在维数小于 (n) 的线性子空间中。取该子空间的一组标准正交基，将它扩充为全空间的标准正交基，再用一个正交变换把这组基送到标准基。这样 (P(A)) 的像落在坐标超平面内。这个像有界，可围在底面积固定、厚度任意小的长方体内，故体积为零。由正交变换保体积，原来的 (P(A)) 也有零体积，与定理 1 给出的 (\det A=0) 一致。</p>
+<p>若列向量线性无关，依次作 Gram–Schmidt 正交化（Gram–Schmidt Orthogonalization）。记 (W_{j-1}=\operatorname{span}(a_1,\ldots,a_{j-1}))，取 (W_0={0})。设 (q_1,\ldots,q_{j-1}) 已构成 (W_{j-1}) 的标准正交基，令</p>
+<p>[<br>
+u_j=a_j-\sum_{i=1}^{j-1}\langle q_i,a_j\rangle q_i,\qquad<br>
+r_{jj}=|u_j|,\qquad q_j=\frac{u_j}{r_{jj}}.<br>
+]</p>
+<p>(u_j) 是 (a_j) 垂直于 (W_{j-1}) 的分量。由线性无关性，(u_j\ne0)，而 (r_{jj}) 正是 (a_j) 的端点到 (W_{j-1}) 的垂直距离，即在前 (j-1) 条棱张成的底面方向上添加第 (j) 条棱时的高度。令 (r_{ij}=\langle q_i,a_j\rangle)（(i&lt;j)）及 (r_{ij}=0)（(i&gt;j)）。由 (a_j=\sum_{i=1}^j r_{ij}q_i)，得到 (A=QR)，其中 (Q=(q_1,\ldots,q_n)) 正交，(R=(r_{ij})) 上三角且对角元为正。因此 (P(A)) 与 (R[0,1]^n) 的体积相同。</p>
+<p>当 (n\ge2) 时，把 (R) 写成</p>
+<p>[<br>
+R=\begin{pmatrix}R_0&amp;b\0&amp;r_{nn}\end{pmatrix},<br>
+]</p>
+<p>其中 (R_0) 是左上角的 ((n-1)) 阶子矩阵。高度 (s\in[0,r_{nn}]) 处的截面唯一对应 (t_n=s/r_{nn})，其前 (n-1) 个坐标组成的集合为</p>
+<p>[<br>
+R_0[0,1]^{n-1}+\frac{s}{r_{nn}}b.<br>
+]</p>
+<p>这只是底面 (R_0[0,1]^{n-1}) 的平移，故每个截面的 ((n-1)) 维体积相等。沿最后一个坐标积分，得到</p>
+<p>[<br>
+\operatorname{Vol}<em>n(R[0,1]^n)<br>
+=\int_0<sup>{r_{nn}}\operatorname{Vol}_{n-1}(R_0[0,1]</sup>{n-1}),\mathrm ds<br>
+=r</em>{nn}\operatorname{Vol}_{n-1}(R_0[0,1]^{n-1}).<br>
+]</p>
+<p>从一维区间 ([0,r_{11}]) 的长度 (r_{11}) 开始递推，体积为 (\prod_{j=1}^n r_{jj})。另一方面，</p>
+<p>[<br>
+1=\det(Q^TQ)=(\det Q)^2,\qquad<br>
+\lvert\det A\rvert=\lvert\det Q\rvert,\lvert\det R\rvert<br>
+=\prod_{j=1}^n r_{jj}.<br>
+]</p>
+<p>因此两者相等。在二维，上述截面计算是底乘高。在三维，它是底面积乘垂直高度。</p>
+<p>当 (A) 可逆时，有序列基相对于标准基有正或负的定向。一般地，两组有序基之间的过渡矩阵若有正行列式，就规定它们定向相同。乘法定理保证连续两次同向换基依然同向，逆矩阵的行列式与原矩阵同号也保证了这个判定的对称性。正交化中 (R) 的对角元均为正，所以 (A) 的列基与 (Q) 的正交列基定向相同。在标准平面中，从 (a_1) 到 (a_2) 的逆时针夹角若在 ((0,\pi)) 内，则为正定向。在三维中，正定向对应与标准基一致的右手定向。交换两列保持几何多面体不变，但反转有序棱给出的定向。</p>
+<p>因此 (\det A) 给出有向体积（Oriented Volume），而 (\lvert\det A\rvert) 给出非负体积。对任意 (P(B))，有 (A P(B)=P(AB))，乘法定理给出</p>
+<p>[<br>
+\operatorname{Vol}_n(A P(B))<br>
+=\lvert\det A\rvert,\operatorname{Vol}_n(P(B)).<br>
+]</p>
+<p>对一般可测区域，在可逆情形可由积分换元定理（Change of Variables）得到相同的体积缩放规律，因为线性变换的导数是常矩阵 (A)。奇异变换的像落在低维子空间中，因而其 (n) 维体积为零。此处几何意义依赖于实欧氏空间，前面的代数定理适用于任意域。</p>
+<h2 id="八、从矩阵到线性变换">八、从矩阵到线性变换</h2>
+<p>在 (\mathbb R^n) 中，矩阵 (A) 对应的线性变换（Linear Transformation）(x\mapsto Ax) 把由 (b_1,\ldots,b_n) 张成的有序平行多面体变为由 (Ab_1,\ldots,Ab_n) 张成的有序平行多面体。前者的有向体积为 (\det B)，后者为 (\det(AB)=\det A\det B)。这个等式说明 (\det A) 是有向体积的缩放因子，包括退化的情形。</p>
+<p><strong>命题 4（相似不变量）。</strong> 设 (V) 是同一域上的 (n) 维向量空间，(T:V\to V) 是线性算子（Linear Operator）。取有序基 (\mathcal B,\mathcal C)，令 (P) 为把 (\mathcal C) 坐标转为 (\mathcal B) 坐标的过渡矩阵，即 ([v]<em>{\mathcal B}=P[v]</em>{\mathcal C})。记 (M=[T]_{\mathcal B})。由于</p>
+<p>[<br>
+P[Tv]<em>{\mathcal C}=[Tv]</em>{\mathcal B}<br>
+=M[v]<em>{\mathcal B}=MP[v]</em>{\mathcal C},<br>
+]</p>
+<p>有 ([T]_{\mathcal C}=P^{-1}MP)。这种关系称为矩阵相似（Matrix Similarity）。于是</p>
+<p>[<br>
+\det[T]_{\mathcal C}=\det(P^{-1})\det(M)\det(P)=\det M.<br>
+]</p>
+<p>故可定义 (\det T=\det[T]_{\mathcal B})，其值与基的选择无关。</p>
+<p>若线性映射为 (T:V\to W)，且 (\dim V=\dim W=n)，改变定义域和陪域的基可能得到两个不同的过渡矩阵 (P,Q)。若二者都将新基坐标变换为各自的旧基坐标，矩阵从 (M) 变为 (Q^{-1}MP)，行列式相应乘以 (\det P/\det Q)。这两个因子一般不会抵消。例如从一个实一维空间到另一个的线性映射，把旧定义域基向量送到旧陪域基向量。仅把陪域基向量放大两倍，表示矩阵就从 ([1]) 变成 ([1/2])。若给出成对的基或选定相应的体积形式（Volume Form），才可以依此读取标量缩放因子。</p>
+<p>比较引理也说明，在一个 (n) 维空间上，交错 (n) 重线性形式只差一个标量。MAN 给出了在标准坐标中选定这个标量的方法。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://muqi132.github.io">Muqi</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://muqi132.github.io/2026/11/cdb3e71f48c2.html">https://muqi132.github.io/2026/11/cdb3e71f48c2.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://muqi132.github.io" target="_blank">MUQI</a>！</span></div></div><div class="tag_share"></div><nav class="pagination-post" id="pagination"><a class="pagination-related  no-desc" href="/2026/11/ad07c09dd571.html" title="高数Ⅰ（2026-11-23）"><img class="cover" src="/img/cover/cover-068.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">高数Ⅰ（2026-11-23）</div></div></div></a><a class="pagination-related  no-desc" href="/2026/11/91180c4915b2.html" title="高数Ⅰ（2026-11-20）"><img class="cover" src="/img/cover/cover-089.jpg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">高数Ⅰ（2026-11-20）</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/%E5%A4%B4%E5%83%8F-1.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Muqi</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">31</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">36</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/muqi132" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="https://space.bilibili.com/2057752748" target="_blank" title="bilibili"><i class="fab fa-bilibili" style="color: #00aeec;"></i></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link"><span class="toc-number">1.</span> <span class="toc-text">行列式的公理化定义：多重线性、交错性与规范化</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AF%E4%BB%A5%E9%80%9A%E8%BF%87%E5%85%AC%E7%90%86%E5%AE%9A%E4%B9%89%EF%BC%9F"><span class="toc-number">1.1.</span> <span class="toc-text">一、行列式为什么可以通过公理定义？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81MAN-%E4%B8%89%E6%9D%A1%E5%9F%BA%E6%9C%AC%E6%80%A7%E8%B4%A8"><span class="toc-number">1.2.</span> <span class="toc-text">二、MAN 三条基本性质</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-M%EF%BC%9A%E5%A4%9A%E9%87%8D%E7%BA%BF%E6%80%A7"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 M：多重线性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-A%EF%BC%9A%E4%BA%A4%E9%94%99%E6%80%A7"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2 A：交错性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-N%EF%BC%9A%E8%A7%84%E8%8C%83%E5%8C%96"><span class="toc-number">1.2.3.</span> <span class="toc-text">2.3 N：规范化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%BB%8E-MAN-%E6%8E%A8%E5%AF%BC%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%80%A7%E8%B4%A8"><span class="toc-number">1.3.</span> <span class="toc-text">三、从 MAN 推导行列式的基本性质</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E5%88%97%E4%BA%A4%E6%8D%A2%E4%B8%8E%E8%A1%8C%E5%88%97%E5%BC%8F%E5%8F%98%E5%8F%B7"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 列交换与行列式变号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%88%97%E6%95%B0%E4%B9%98"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 列数乘</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E5%88%97%E5%80%8D%E5%8A%A0"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3 列倍加</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E7%A7%A9%E4%B8%8E%E5%88%97%E5%90%91%E9%87%8F%E7%BA%BF%E6%80%A7%E7%9B%B8%E5%85%B3"><span class="toc-number">1.3.4.</span> <span class="toc-text">3.4 秩与列向量线性相关</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-%E5%AF%B9%E8%A7%92%E7%9F%A9%E9%98%B5%E4%B8%8E%E4%B8%89%E8%A7%92%E7%9F%A9%E9%98%B5"><span class="toc-number">1.3.5.</span> <span class="toc-text">3.5 对角矩阵与三角矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-%E8%BD%AC%E7%BD%AE"><span class="toc-number">1.3.6.</span> <span class="toc-text">3.6 转置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-7-%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E4%B9%98%E6%B3%95%E6%80%A7%E8%B4%A8"><span class="toc-number">1.3.7.</span> <span class="toc-text">3.7 行列式的乘法性质</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-%E5%8F%AF%E9%80%86%E6%80%A7"><span class="toc-number">1.3.8.</span> <span class="toc-text">3.8 可逆性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81MAN-%E4%B8%8E-Leibniz-%E5%85%AC%E5%BC%8F"><span class="toc-number">1.4.</span> <span class="toc-text">四、MAN 与 Leibniz 公式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E7%BD%AE%E6%8D%A2%E7%9A%84%E9%80%86%E5%BA%8F%E6%95%B0%E4%B8%8E%E7%AC%A6%E5%8F%B7"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.1 置换的逆序数与符号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E4%BB%8E%E6%A0%87%E5%87%86%E5%9F%BA%E5%B1%95%E5%BC%80%E5%BE%97%E5%88%B0%E5%88%97%E6%8C%87%E6%A0%87%E5%85%AC%E5%BC%8F"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.2 从标准基展开得到列指标公式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E7%AD%89%E4%BB%B7%E7%9A%84%E8%A1%8C%E6%8C%87%E6%A0%87%E5%85%AC%E5%BC%8F%E4%B8%8E%E4%BD%8E%E9%98%B6%E5%B1%95%E5%BC%80"><span class="toc-number">1.4.3.</span> <span class="toc-text">4.3 等价的行指标公式与低阶展开</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81MAN-%E7%9A%84%E5%AD%98%E5%9C%A8%E6%80%A7%E4%B8%8E%E5%94%AF%E4%B8%80%E6%80%A7"><span class="toc-number">1.5.</span> <span class="toc-text">五、MAN 的存在性与唯一性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E5%94%AF%E4%B8%80%E6%80%A7%EF%BC%9A%E4%BB%BB%E6%84%8F%E4%B8%A4%E4%B8%AA%E5%80%99%E9%80%89%E5%87%BD%E6%95%B0%E9%83%BD%E7%9B%B8%E7%AD%89"><span class="toc-number">1.5.1.</span> <span class="toc-text">5.1 唯一性：任意两个候选函数都相等</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E5%AD%98%E5%9C%A8%E6%80%A7%EF%BC%9A%E9%AA%8C%E8%AF%81%E6%8E%92%E5%88%97%E5%92%8C%E6%BB%A1%E8%B6%B3%E4%B8%89%E6%9D%A1%E5%85%AC%E7%90%86"><span class="toc-number">1.5.2.</span> <span class="toc-text">5.2 存在性：验证排列和满足三条公理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E5%AE%9A%E4%B9%89%EF%BC%9A%E8%A1%8C%E5%88%97%E5%BC%8F"><span class="toc-number">1.5.3.</span> <span class="toc-text">5.3 定义：行列式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E5%85%B6%E4%BB%96%E9%87%8D%E8%A6%81%E6%80%A7%E8%B4%A8"><span class="toc-number">1.6.</span> <span class="toc-text">六、行列式的其他重要性质</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-%E8%A1%8C%E5%88%97%E5%AF%B9%E7%A7%B0%E6%80%A7%E3%80%81%E5%88%9D%E7%AD%89%E7%9F%A9%E9%98%B5%E4%B8%8E%E5%9F%BA%E6%9C%AC%E8%BF%90%E7%AE%97"><span class="toc-number">1.6.1.</span> <span class="toc-text">6.1 行列对称性、初等矩阵与基本运算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-%E4%BD%99%E5%AD%90%E5%BC%8F%E3%80%81%E4%BB%A3%E6%95%B0%E4%BD%99%E5%AD%90%E5%BC%8F%E4%B8%8E-Laplace-%E5%B1%95%E5%BC%80"><span class="toc-number">1.6.2.</span> <span class="toc-text">6.2 余子式、代数余子式与 Laplace 展开</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8B%89%E6%99%AE%E6%8B%89%E6%96%AF%E5%AE%9A%E7%90%86%EF%BC%9A%E6%8C%89%E5%A4%9A%E8%A1%8C%E6%88%96%E5%A4%9A%E5%88%97%E5%B1%95%E5%BC%80"><span class="toc-number">1.6.2.1.</span> <span class="toc-text">拉普拉斯定理：按多行或多列展开</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-%E4%BC%B4%E9%9A%8F%E7%9F%A9%E9%98%B5"><span class="toc-number">1.6.3.</span> <span class="toc-text">6.3 伴随矩阵</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-%E7%A7%A9%E4%B8%8E%E9%9D%9E%E9%9B%B6%E5%AD%90%E5%BC%8F"><span class="toc-number">1.6.4.</span> <span class="toc-text">6.4 秩与非零子式</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%A1%8C%E5%88%97%E5%BC%8F%E7%9A%84%E5%87%A0%E4%BD%95%E6%84%8F%E4%B9%89"><span class="toc-number">1.7.</span> <span class="toc-text">七、行列式的几何意义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E4%BB%8E%E7%9F%A9%E9%98%B5%E5%88%B0%E7%BA%BF%E6%80%A7%E5%8F%98%E6%8D%A2"><span class="toc-number">1.8.</span> <span class="toc-text">八、从矩阵到线性变换</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/cdb3e71f48c2.html" title="MAN！"><img src="/img/MAN%EF%BC%81.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="MAN！"/></a><div class="content"><a class="title" href="/2026/11/cdb3e71f48c2.html" title="MAN！">MAN！</a><time datetime="2026-11-23T00:00:00.000Z" title="发表于 2026-11-23 08:00:00">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/ad07c09dd571.html" title="高数Ⅰ（2026-11-23）"><img src="/img/cover/cover-068.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="高数Ⅰ（2026-11-23）"/></a><div class="content"><a class="title" href="/2026/11/ad07c09dd571.html" title="高数Ⅰ（2026-11-23）">高数Ⅰ（2026-11-23）</a><time datetime="2026-11-23T00:00:00.000Z" title="发表于 2026-11-23 08:00:00">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/91180c4915b2.html" title="高数Ⅰ（2026-11-20）"><img src="/img/cover/cover-089.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="高数Ⅰ（2026-11-20）"/></a><div class="content"><a class="title" href="/2026/11/91180c4915b2.html" title="高数Ⅰ（2026-11-20）">高数Ⅰ（2026-11-20）</a><time datetime="2026-11-20T00:00:00.000Z" title="发表于 2026-11-20 08:00:00">2026-11-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/b2df2394a44a.html" title="高数Ⅰ（2026-11-18）"><img src="/img/cover/cover-052.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="高数Ⅰ（2026-11-18）"/></a><div class="content"><a class="title" href="/2026/11/b2df2394a44a.html" title="高数Ⅰ（2026-11-18）">高数Ⅰ（2026-11-18）</a><time datetime="2026-11-18T00:00:00.000Z" title="发表于 2026-11-18 08:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/839c46fa2afb.html" title="高数Ⅰ（2026-11-16）"><img src="/img/cover/cover-058.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="高数Ⅰ（2026-11-16）"/></a><div class="content"><a class="title" href="/2026/11/839c46fa2afb.html" title="高数Ⅰ（2026-11-16）">高数Ⅰ（2026-11-16）</a><time datetime="2026-11-16T00:00:00.000Z" title="发表于 2026-11-16 08:00:00">2026-11-16</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Muqi</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.0</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.7.0"></script><script src="/js/main.js?v=5.7.0"></script><div class="js-pjax"><script>(async () => {
+  const showKatex = () => {
+    document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
+  }
+
+  if (!window.katex_js_css) {
+    window.katex_js_css = true
+    await btf.getCSS('https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css')
+    if (false) {
+      await btf.getScript('https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/contrib/copy-tex.min.js')
+    }
+  }
+
+  showKatex()
+})()</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}</body></html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners before removing old SVG
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (false) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@11.16.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
