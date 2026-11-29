@@ -114,7 +114,7 @@ class LocalSearch {
     this._processedKeywords = null
     // Compute highlight param once instead of per-article
     const highlightParam = keywords.join(' ')
-    this.datas.forEach(({ title, content, url }) => {
+    this.datas.forEach(({ title, content, url, math }) => {
       // The number of different keywords included in the article.
       const [indexOfTitle, keysOfTitle] = this.getIndexByWord(keywords, title)
       const [indexOfContent, keysOfContent] = this.getIndexByWord(keywords, content)
@@ -134,8 +134,11 @@ class LocalSearch {
         const item = indexOfContent[0]
         const { position } = item
         // Cut out 120 characters. The maxlength of .search-input is 80.
-        const start = Math.max(0, position - 20)
-        const end = Math.min(content.length, position + 100)
+        let start = Math.max(0, position - 20)
+        let end = Math.min(content.length, position + 100)
+        if (window.BlogSearchMath && Array.isArray(math)) {
+          ({ start, end } = window.BlogSearchMath.expandRange(start, end, math))
+        }
         slicesOfContent.push(this.mergeIntoSlice(start, end, indexOfContent))
       }
 
@@ -167,7 +170,10 @@ class LocalSearch {
       }
 
       slicesOfContent.forEach(slice => {
-        resultItem += `<p class="search-result">${this.highlightKeyword(content, slice)}...</p>`
+        const snippet = window.BlogSearchMath && Array.isArray(math)
+          ? window.BlogSearchMath.highlightSnippet(content, slice, math)
+          : this.highlightKeyword(content, slice)
+        resultItem += `<p class="search-result">${snippet}...</p>`
       })
 
       resultItem += '</a></li>'
@@ -183,7 +189,7 @@ class LocalSearch {
 
   fetchData () {
     const isXml = !this.path.endsWith('json')
-    fetch(this.path)
+    fetch(this.path, { cache: 'no-cache' })
       .then(response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`)
         return response.text()
@@ -201,7 +207,8 @@ class LocalSearch {
         // Only match articles with non-empty titles
         this.datas = this.datas.filter(data => data.title).map(data => {
           data.title = data.title.trim()
-          data.content = data.content ? data.content.trim().replace(/<[^>]+>/g, '') : ''
+          data.content = data.content || ''
+          if (!Array.isArray(data.math)) data.content = data.content.trim().replace(/<[^>]+>/g, '')
           data.url = decodeURIComponent(data.url).replace(/\/{2,}/g, '/')
           return data
         })
@@ -243,7 +250,7 @@ class LocalSearch {
     const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null)
     const allNodes = []
     while (walk.nextNode()) {
-      if (!walk.currentNode.parentNode.matches('button, select, textarea, .mermaid')) allNodes.push(walk.currentNode)
+      if (!walk.currentNode.parentElement.closest('button, select, textarea, .mermaid, .katex, mjx-container')) allNodes.push(walk.currentNode)
     }
     allNodes.forEach(node => {
       const [indexOfNode] = this.getIndexByWord(keywords, node.nodeValue)
@@ -316,6 +323,7 @@ window.addEventListener('load', () => {
     })
 
     $results.innerHTML = `<ol class="search-result-list">${numberedItems.join('')}</ol>`
+    window.BlogSearchMath && window.BlogSearchMath.render($results)
 
     // Update stats
     const displayCount = enablePagination ? currentResultItems.length : resultItems.length

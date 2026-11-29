@@ -1,0 +1,20 @@
+#local-search .local-search-hit-item > a {
+  min-width: 0;
+}
+#local-search .search-math {
+  display: inline-block;
+  max-width: 100%;
+  overflow: auto;
+  vertical-align: middle;
+}
+#local-search .search-math-display {
+  display: block;
+  margin: 0.35em 0;
+}
+#local-search .search-math .katex {
+  font-size: 1.05em;
+  color: inherit;
+}
+#local-search .search-math .katex-display {
+  margin: 0.2em 0;
+}
